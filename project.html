@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Promise Demo</title>
+
+
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-red-500 min-h-screen flex items-center justify-center ">
+
+  <div class="bg-black text-white p-8 rounded-lg shadow-lg w-80 text-center">
+    <h1 class="text-2xl font-bold mb-4">Promise App🪐</h1>
+
+    <p id="msg" class="text-gray-400 mb-4">Click the button</p>
+
+    <button 
+      onclick="runPromise()" 
+      class="bg-indigo-500 text-white px-4 py-2 rounded-lg hover:bg-indigo-600">
+     todays msg
+    </button>
+  </div>
+
+  <script>
+    function runPromise() {
+      document.getElementById("msg").innerText = "keep hydrated✨💥🔥... then....";
+
+      const myPromise = new Promise((resolve) => {
+        setTimeout(() => {
+          resolve("you will become a healthy person🎉");
+        }, 2000);
+      });
+
+      myPromise.then(result => {
+        document.getElementById("msg").innerText = result;
+      });
+    }
+  </script>
+
+</body>
+</html>
